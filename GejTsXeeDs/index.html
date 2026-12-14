@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store,max-age=0">
+<title>Защищённая заметка</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:#0b1120;color:#e2e8f0;padding:16px 12px}.wrap{max-width:540px;margin:10px auto}.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:18px;margin-bottom:12px}h1,h2{margin:0 0 8px;font-size:20px}p,.mut{color:#94a3b8;font-size:14px;line-height:1.45;margin:0 0 12px}input{width:100%;font-size:28px;letter-spacing:6px;text-align:center;font-weight:700;padding:13px;border-radius:12px;border:1px solid #334155;background:#020617;color:#f8fafc;outline:0}input:focus{border-color:#38bdf8}.btn{width:100%;margin-top:10px;padding:13px 16px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;background:#0284c7;color:#fff}.btn:disabled{opacity:.6;cursor:wait}.btn.ok{background:#16a34a}.btn.sec{background:#1e293b;color:#cbd5e1;font-size:14px;padding:10px}.err{color:#f87171;font-size:14px;margin-top:10px;min-height:20px}textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #334155;background:#020617;color:#f8fafc;font:12px ui-monospace,monospace;resize:none}ol{margin:8px 0 0 18px;padding:0;color:#cbd5e1;font-size:14px;line-height:1.45}li{margin-bottom:6px}a.lnk{color:#38bdf8;word-break:break-all;font-size:14px}details{margin-top:6px}summary{cursor:pointer;color:#93c5fd;font-size:14px;font-weight:600;padding:6px 0}.hidden{display:none}.lbl{font-size:13px;font-weight:700;color:#cbd5e1;margin:8px 0 6px}</style>
+</head><body><div class="wrap">
+<div id="lock" class="card">
+  <h1>🔒 Защищённая заметка</h1>
+  <p>Введите 6-значный код доступа, который вам продиктовали.</p>
+  <form id="f"><input id="pin" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="000-000" autofocus><button id="go" class="btn" type="submit">Открыть</button></form>
+  <div id="err" class="err"></div>
+</div>
+<div id="out" class="hidden"></div>
+</div><script>
+const SALT="5582d36763088629d81e8dd66a93b789",IV="ac59e7a86eba952e344cbc26",CT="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",ENC=new TextEncoder();
+const hex2b=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const b642b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const URL_KEY=(new URLSearchParams(location.search).get("k")||location.hash.replace(/^#/,"")||"").trim();
+function copyStr(btn,val,ta){if(ta){ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,ta.value.length);try{document.execCommand("copy")}catch(_){}}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(val).catch(()=>{});const old=btn.textContent;btn.textContent="✅ Скопировано!";setTimeout(()=>btn.textContent=old,1600);}
+function el(t,c,txt){const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n;}
+function addKeyBlock(p,lbl,val,green){
+  p.appendChild(el("div","lbl",lbl));
+  const ta=el("textarea");ta.readOnly=true;ta.rows=3;ta.value=val;ta.onclick=()=>ta.select();p.appendChild(ta);
+  const b=el("button","btn "+(green?"ok":"sec"),"📋 Скопировать ключ");b.type="button";b.onclick=()=>copyStr(b,val,ta);p.appendChild(b);
+}
+document.getElementById("pin").addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"").slice(0,6);e.target.value=d.length>3?d.slice(0,3)+"-"+d.slice(3):d;});
+document.getElementById("f").addEventListener("submit",async ev=>{
+  ev.preventDefault();const err=document.getElementById("err"),btn=document.getElementById("go");
+  if(!URL_KEY){err.textContent="Ссылка скопирована не полностью (отсутствует параметр ?k=...).";return;}
+  const code=document.getElementById("pin").value.replace(/\D/g,"");
+  if(code.length!==6){err.textContent="Нужны ровно 6 цифр кода.";return;}
+  err.textContent="";btn.disabled=true;btn.textContent="Расшифровка…";
+  try{
+    const km=await crypto.subtle.importKey("raw",ENC.encode(URL_KEY+":"+code),"PBKDF2",false,["deriveKey"]);
+    const aesKey=await crypto.subtle.deriveKey({name:"PBKDF2",salt:hex2b(SALT),iterations:250000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:hex2b(IV)},aesKey,b642b(CT));
+    const data=JSON.parse(new TextDecoder().decode(pt));
+    document.getElementById("lock").classList.add("hidden");
+    const out=document.getElementById("out");out.classList.remove("hidden");out.replaceChildren();
+    const c1=el("div","card");c1.appendChild(el("h2","",data.title||"Данные доступа"));
+    addKeyBlock(c1,data.primaryLabel||"Основной ключ",data.primaryKey,true);out.appendChild(c1);
+    if(Array.isArray(data.steps)&&data.steps.length){
+      const c2=el("div","card");c2.appendChild(el("div","lbl",data.stepsTitle||"Инструкция"));
+      const ol=el("ol");data.steps.forEach(s=>ol.appendChild(el("li","",s)));c2.appendChild(ol);
+      if(data.appLinkUrl&&/^https:\/\//.test(data.appLinkUrl)){const p=el("p");p.style.marginTop="10px";const a=el("a","lnk",data.appLinkLabel||data.appLinkUrl);a.href=data.appLinkUrl;a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);c2.appendChild(p);}
+      out.appendChild(c2);
+    }
+    if(Array.isArray(data.backups)&&data.backups.length){
+      const c3=el("div","card"),det=el("details"),sum=el("summary","",data.backupsTitle||"Резервные варианты");det.appendChild(sum);
+      data.backups.forEach(bk=>addKeyBlock(det,bk.label,bk.key,false));c3.appendChild(det);out.appendChild(c3);
+    }
+  }catch(_){err.textContent="Код неверный или ссылка неполная. Проверьте 6 цифр и попробуйте ещё раз.";}finally{btn.disabled=false;btn.textContent="Открыть";}
+});
+</script></body></html>
