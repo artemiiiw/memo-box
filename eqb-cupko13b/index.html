@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Техническое задание для сантехника и электрика — Котельная Navien EQB-12HW (точки A–G)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 820px;
+    }
+    .btn-print {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+    .btn-print:hover { background: #1d4ed8; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .kpi {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .kpi .lbl {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .kpi .val {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .legend-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-decoration: none;
+      color: var(--text);
+      min-height: 48px;
+    }
+    .leg-item:hover { border-color: var(--accent); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .b-amber { background: var(--amber); }
+    .b-blue { background: #3b82f6; }
+    .b-green { background: var(--green); }
+    .b-purple { background: var(--purple); }
+    .b-red { background: var(--red); }
+    .leg-txt b { display: block; font-size: 14.5px; }
+    .leg-txt span { display: block; font-size: 12.5px; color: #94a3b8; }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .warn-box, .ok-box, .info-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .warn-box {
+      background: rgba(239, 68, 68, 0.13);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      color: #fecaca;
+    }
+    .ok-box {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #d1fae5;
+    }
+    .info-box {
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #e0f2fe;
+    }
+    .warn-box b, .ok-box b, .info-box b { color: #fff; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .two-col-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .photo-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .photo-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+    .zoom-hint {
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #93c5fd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
+    .zoom-hint a {
+      color: #38bdf8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .zoom-hint a:hover { text-decoration: underline; }
+
+    .step-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .step-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 16.5px;
+    }
+    .step-item p { margin: 6px 0; color: #e2e8f0; }
+    .step-item ul, .step-item ol { margin: 8px 0 4px 20px; padding: 0; color: #e2e8f0; }
+    .step-item li { margin-bottom: 6px; }
+
+    code {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #475569;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      color: #fde68a;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+      gap: 18px;
+    }
+    .diagram-grid figure {
+      margin: 0;
+      min-width: 0;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .diagram-grid figcaption {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .diagram-grid svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .table-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 14.5px;
+    }
+    th {
+      background: rgba(15, 23, 42, 0.95);
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    td a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    td a:hover { text-decoration: underline; }
+    .price-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Lightbox with real 1x / 2x zoom & pan */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.94);
+      z-index: 9999;
+      overflow: auto;
+      padding: 64px 16px 24px;
+    }
+    .lightbox.open { display: block; }
+    .lb-bar {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 10001;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+    .lb-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lb-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 9px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-btn.close { background: #dc2626; border-color: #ef4444; }
+    .lb-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 96px);
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      transition: none;
+      cursor: zoom-in;
+    }
+    .lightbox img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 1750px;
+      cursor: zoom-out;
+    }
+
+    .two-col, .two-col-photos, .step-list, .step-item, .photo-box { min-width: 0; }
+    .two-col > *, .two-col-photos > *, .step-list > * { min-width: 0; }
+    p, li, td, th, code { overflow-wrap: anywhere; }
+
+    @media (max-width: 960px) {
+      .two-col, .two-col-photos {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 12px 10px 44px; }
+      .hero, .section-card { padding: 15px 12px; border-radius: 12px; }
+      .hero-top, .section-title, .step-head { flex-wrap: wrap; }
+      .kpi-grid, .legend-bar, .step-list { grid-template-columns: minmax(0, 1fr) !important; }
+      .step-item { padding: 14px 12px; }
+      h1 { font-size: 22px; }
+      .section-title { font-size: 18.5px; line-height: 1.3; }
+      .step-item p, .step-item ul, .step-item ol, .section-sub, .warn-box, .ok-box, .info-box {
+        font-size: 15.5px;
+        line-height: 1.5;
+      }
+      .leg-item, .btn-print { min-height: 48px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff !important; color: #111 !important; }
+      .hero, .section-card, .step-item, .kpi, .leg-item, .photo-box, .diagram-grid figure {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .section-card { break-inside: auto; }
+      .step-item, .photo-box, figure, tr { break-inside: avoid; }
+      .two-col, .two-col-photos { display: block !important; }
+      .photo-box { margin-bottom: 12px; }
+      .warn-box, .ok-box, .info-box, code, .kpi .val, .kpi .lbl, .hero-sub, .section-sub, .step-item p, .step-item li, th, td {
+        color: #111 !important;
+        background: #f8fafc !important;
+      }
+      .warn-box { border: 2px solid #991b1b !important; }
+      .lightbox, .btn-print, .zoom-hint { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="tag">ТЕХНИЧЕСКОЕ ЗАДАНИЕ • САНТЕХНИКА И АВТОМАТИКА КОТЕЛЬНОЙ</span>
+        <h1>Настройка и доработка котельной по точкам A–G (Navien EQB-12HW + ТТ-котёл)</h1>
+        <p class="hero-sub">
+          Пошаговая инструкция для сантехника и электрика на объекте: штатное ограничение мощности электрокотла
+          <b>Navien EQB-12HW</b> до <b>8 кВт</b> с панели, подключение беспроводного комнатного термостата (или контроллера на 2 котла),
+          проверка гидравлической трассы за стульями и ревизия безопасности твердотопливного котла.
+        </p>
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨️ Печать / Сохранить PDF</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="lbl">Электрокотёл (Комната № 2)</div>
+        <div class="val">Navien EQB-12HW (12 кВт → 8 кВт)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Резервный газовый котёл на стене</div>
+        <div class="val">Navien Deluxe One (сейчас отключён)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Ограничение мощности [F]</div>
+        <div class="val">С панели: меню HL = 2 (DIP не трогать!)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Внешнее управление [D + E]</div>
+        <div class="val">Сухой контакт K1–K2 (без 220 В!)</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="warn-box">
+    <b>⚠️ КРИТИЧЕСКИЕ ПРАВИЛА БЕЗОПАСНОСТИ ПЕРЕД НАЧАЛОМ РАБОТ:</b><br>
+    1. <b>Пожарная безопасность в Комнате № 1 (Топочной):</b> немедленно убрать картонную коробку <code>TEBO</code>, рассыпанные дрова, бересту и стул от загрузочных дверец дровяного котла; проверить негорючий притопочный лист.<br>
+    2. <b>Заводские DIP-переключатели внутри Navien EQB-12HW НЕ ТРОГАТЬ:</b> блок <code>DIP 1-6 / 1-7 / 1-8</code> задаёт аппаратный код модели котла, его переключение запрещено производителем. Мощность штатно ограничивается кнопками лицевой панели (параметр <code>HL = 2</code> → <b>8 кВт</b>).<br>
+    3. <b>Никаких врезок «вслепую»:</b> до любой врезки обратного клапана <code>[C]</code> или изменения питания насоса <code>[B]</code> убрать два стула под газовым котлом, проследить реальную трассу труб через стену и убедиться в наличии рабочей группы безопасности и неотсекаемой связи дровяного котла с расширительным баком.
+  </div>
+
+  <nav class="legend-bar" aria-label="Навигация по точкам A-G">
+    <a class="leg-item" href="#room1">
+      <span class="badge b-amber">A+B</span>
+      <span class="leg-txt"><b>Топочная: котёл и насос</b><span>Ревизия безопасности и протока</span></span>
+    </a>
+    <a class="leg-item" href="#room2">
+      <span class="badge b-amber">C</span>
+      <span class="leg-txt"><b>Узел труб у гидрострелки</b><span>Трассировка за стульями (V1/V2)</span></span>
+    </a>
+    <a class="leg-item" href="#room2">
+      <span class="badge b-purple">D+E</span>
+      <span class="leg-txt"><b>Радиотермостат / ZONT</b><span>Сухой контакт K1–K2 и меню «1 → nO»</span></span>
+    </a>
+    <a class="leg-item" href="#panel-zoom">
+      <span class="badge b-green">F</span>
+      <span class="leg-txt"><b>Мощность 8 кВт с панели</b><span>«Вне дома» + «+» → HL = 2</span></span>
+    </a>
+    <a class="leg-item" href="#shield">
+      <span class="badge b-red">G</span>
+      <span class="leg-txt"><b>Электрощит и бойлер</b><span>Проверка автомата, фаз и БКН 200 л</span></span>
+    </a>
+    <a class="leg-item" href="#buy">
+      <span class="badge b-blue">₽</span>
+      <span class="leg-txt"><b>Что купить в Москве</b><span>Артикулы, цены и прямые ссылки</span></span>
+    </a>
+  </nav>
+
+  <!-- SECTION 1: ROOM 1 -->
+  <section class="section-card" id="room1">
+    <h2 class="section-title"><span class="badge b-amber">Комната № 1</span> Топочная: дровяной котёл, группа безопасности и насос (точки A и B)</h2>
+    <p class="section-sub">Задача на месте: проверить безопасность твердотопливного контура и исключить паразитный унос тепла через остывший дровяной котёл без риска его закипания.</p>
+
+    <div class="two-col">
+      <div class="photo-box">
+        <img src="photo1.jpg" width="1152" height="1536" alt="Фото 1 — Топочная: точки A и B" onclick="openLb('photo1.jpg', this.alt)">
+        <div class="zoom-hint">
+          <span>🔍 Нажмите на фото для увеличения (1× / 2×)</span>
+          <a href="photo1.jpg" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-red">Шаг 0</span> Освободить зону перед топкой и проверить группу безопасности</div>
+          <ul>
+            <li>Убрать картонную коробку <code>TEBO</code>, стул, бересту и дрова на безопасное расстояние от топки.</li>
+            <li>Осмотреть верхнюю обвязку дровяного котла: подтвердить наличие исправного <b>предохранительного сбросного клапана</b>, манометра, воздухоотводчика и <b>непрерывной неотсекаемой связи с расширительным баком</b>.</li>
+            <li>Сфотографировать заводской шильдик дровяного котла.</li>
+          </ul>
+        </div>
+
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-blue">B</span> Ревизия красного циркуляционного насоса топочной</div>
+          <ul>
+            <li>Проверить стрелку на чугунной улитке насоса <code>[B]</code> (направление подачи/обратки) и откуда сейчас запитан его кабель.</li>
+            <li>Проверить, сохраняется ли безопасная естественная циркуляция (или аварийный теплоотвод) при отключении электропитания дома или остановке насоса <code>[B]</code> во время горения дров.</li>
+          </ul>
+        </div>
+
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-amber">A</span> Накладной термостат трубы (только после проверки Шага 0 и B!)</div>
+          <p>
+            Если дровяной котёл периодически топят вручную, а его насос <code>[B]</code> сейчас крутит воду круглосуточно даже при полностью холодном котле (гоняя горячую воду от электрокотла через остывшую рубашку и дымоход):
+          </p>
+          <ul>
+            <li>Управление насосом <code>[B]</code> через накладной термостат (<code>Stout STE-1007-200090</code> или <code>Watts WTC-ES</code>, контакты <code>16(4)А</code> индуктивной нагрузки) на стальной трубе подачи <code>[A]</code> допускается <b>только после подтверждения сантехником</b>, что при отказе автоматики котёл защищён штатной группой безопасности и аварийным теплоотводом.</li>
+            <li>Место установки датчика и температуру включения/отключения выбрать по паспорту ТТ-котла. <b>Важно:</b> остановка насоса по температуре трубы не означает полного отсутствия тлеющих углей в топке!</li>
+            <li>Если же дровяной котёл зимой не топится совсем, проще отключать насос <code>[B]</code> вручную на период работы только электрокотла (сохранив связь ТТ-котла с группой безопасности и расширительным баком — шаровыми кранами котёл наглухо с двух сторон не запирать!).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ROOM 2 -->
+  <section class="section-card" id="room2">
+    <h2 class="section-title"><span class="badge b-green">Комната № 2</span> Котельная: электрокотёл Navien EQB-12HW и узел гидрострелки (точки C, D, E, F)</h2>
+    <p class="section-sub">Главная комната: здесь висят электрический <b>Navien EQB-12HW</b> (справа вверху), резервный газовый <b>Navien Deluxe One</b> (слева внизу) и чёрная стальная гидрострелка с коллектором на 3 насосные группы.</p>
+
+    <div class="two-col">
+      <div class="photo-box">
+        <img src="photo2.jpg" width="1152" height="1536" alt="Фото 2 — Котельная: точки C, D, E, F" onclick="openLb('photo2.jpg', this.alt)">
+        <div class="zoom-hint">
+          <span>🔍 Нажмите на фото для увеличения (1× / 2×)</span>
+          <a href="photo2.jpg" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-amber">C и V2</span> Очная трассировка труб за стульями (до покупки клапана!)</div>
+          <ul>
+            <li>Слева в чёрную гидрострелку входят две вертикальные магистрали: <b>левая <code>[C / V1]</code></b> (в верхний тройник вместе с подачей <code>Navien EQB-12HW</code>) и <b>средняя <code>[V2]</code></b> (в нижний патрубок гидрострелки).</li>
+            <li>Снизу у отключённого газового котла <code>Navien Deluxe One</code> видны 4 водяных патрубка, причём правый патрубок обратки соединён с узлом возле <code>V2</code>, а нижняя развязка скрыта за двумя стульями и тканью.</li>
+            <li><b>Что делает сантехник на месте:</b>
+              <ol>
+                <li>Убирает стулья и ткань, прослеживает обе трубы через стену в Комнату № 1 (топочную) и проверяет краны под отключённым <code>Navien Deluxe One</code> (чтобы не было паразитного байпаса через теплообменник выключенного газового котла).</li>
+                <li>Включает только <code>Navien EQB-12HW</code> при выключенном насосе <code>[B]</code> и пирометром/контактным термометром проверяет, греется ли труба в сторону холодного дровяного котла (есть ли реальный паразитный проток).</li>
+                <li><b>Только если паразитный проток через ТТ-котёл подтверждён</b> и врезка гарантированно не отсекает расширительный бак и группу безопасности — замеряет точный диаметр ППР (<code>25 мм → 3/4"</code> или <code>32 мм → 1"</code>) и ставит обратный клапан по ориентации участка (на горизонталь — лепестковый <code>Itap 130</code> / поплавковый <code>Valtec VT.202.N.06</code>; на вертикаль — пружинный <code>Itap Europa 100</code>).</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-purple">D1 + D2</span> Подключение беспроводного термостата (сухой контакт!)</div>
+          <ul>
+            <li><b>Питание приёмника <code>[D2]</code>:</b> радиоприёмник комплекта (например, <code>Beok BOT-R6X-WIFI</code> или блок <code>ZONT</code>) вешается рядом с котлом и запитывается <code>220–230 В (L / N)</code> от двойной настенной розетки справа под <code>Navien EQB-12HW</code>.</li>
+            <li><b>Сухой контакт к котлу <code>[D1]</code>:</b> к штатному кабелю/входу комнатного термостата <code>Navien EQB-12HW</code> (маркировка <code>ROOM TEMPERATURE THERMOSTAT</code> со стороны панели управления согласно паспорту ревизии котла) подключается двухжильный кабель (<code>ШВВП / ПВС 2×0,75 мм²</code>) от <b>беспотенциальных котловых клемм</b> приёмника.</li>
+            <li><b>Внимание для электрика по клеммам <code>Beok BOT-R6X-WIFI</code>:</b> по заводскому паспорту Beok изолированный сухой контакт для котла обозначен клеммами <b><code>K1</code> и <code>K2</code></b> (соседние <code>NO/NC</code> управляют приводом клапана!). <b>Перед подключением к котлу обязательно проверить мультиметром:</b> на паре <code>K1–K2</code> должно быть <b>0 В</b> относительно <code>L</code> и <code>N</code> в обоих положениях реле! Подача 220 В на вход термостата сожжёт плату Navien. Произвольные заводские перемычки на силовой плате не снимать!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2B: PANEL BUTTONS CLOSEUP -->
+  <section class="section-card" id="panel-zoom">
+    <h2 class="section-title"><span class="badge b-green">Узлы E и F</span> Крупный план панели Navien EQB-12HW: ограничение 8 кВт и активация термостата</h2>
+    <p class="section-sub">Все настройки выполняются кнопками на лицевой панели за 2 минуты без вмешательства в DIP-переключатели на плате.</p>
+
+    <div class="two-col">
+      <div class="photo-box">
+        <img src="photo5_panel.jpg" width="1200" height="900" alt="Фото 5 — Кнопки панели Navien EQB-12HW крупно" onclick="openLb('photo5_panel.jpg', this.alt)">
+        <div class="zoom-hint">
+          <span>🔍 Крупный план кнопок лицевой панели</span>
+          <a href="photo5_panel.jpg" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-green">F</span> Ограничение максимальной мощности до 8 кВт (меню HL)</div>
+          <p>В <code>Navien EQB-12HW</code> установлено 6 ТЭНов по 2 кВт (3 ступени: <b>4 / 8 / 12 кВт</b>). Заводской блок <code>DIP-1</code> (<code>1-6=OFF, 1-7=ON, 1-8=OFF</code>) оставляем в заводском положении!</p>
+          <ol>
+            <li>Выключить котёл правой нижней кнопкой <b>«Питание»</b> на лицевой панели (автомат в электрощите остаётся включённым).</li>
+            <li>Одновременно зажать и удерживать <b>2 секунды</b> кнопки <b>«Вне дома»</b> (левая нижняя) и <b>«+»</b> (средняя верхняя).</li>
+            <li>На дисплее откроется параметр ограничения мощности <code>HL</code>.</li>
+            <li>Кнопками <code>+</code> / <code>−</code> установить значение <b><code>2</code></b> (= <b>8 кВт</b> в обеих ревизиях контроллера <code>EBC101</code> и <code>EBC500</code>).</li>
+            <li>Подтвердить / дождаться сохранения, включить нагрев и токовыми клещами в щите убедиться, что максимальная мощность ограничена 8 кВт (~34,8 А при 1 фазе 230 В или ~12,2 А на фазу при 3 фазах 380 В).</li>
+          </ol>
+        </div>
+
+        <div class="step-item">
+          <div class="step-head"><span class="badge b-purple">E</span> Включение входа внешнего комнатного термостата</div>
+          <ol>
+            <li>Снова выключить котёл кнопкой <b>«Питание»</b> на лицевой панели (сохранив питание от щита).</li>
+            <li>Одновременно зажать на <b>2 секунды</b> кнопки <b>«Вне дома»</b> (левая нижняя) и <b>«−»</b> (средняя нижняя).</li>
+            <li>Кнопками <code>+</code> / <code>−</code> выбрать <b><code>1</code></b> (использовать внешний комнатный термостат; <code>0</code> — отключён) и нажать кнопку <b>«Питание»</b>.</li>
+            <li>Выбрать тип контакта <b><code>nO</code></b> (нормально разомкнутый сухой контакт) и подтвердить настройку.</li>
+            <li>Включить котёл кнопкой <b>«Питание»</b> в рабочий режим отопления и выставить температуру теплоносителя (например, <code>60–65 °C</code>).</li>
+            <li><b>Обязательный приёмочный тест:</b> (а) поднять/опустить уставку на радиотермостате и проверить старт и остановку нагрева котла; (б) при холодном дровяном котле кратковременно выключить и включить автомат питания котла в электрощите — убедиться, что настройки <code>HL = 2</code>, режим термостата и автозапуск отопления штатно восстанавливаются после мигания света!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SHIELD & OVERVIEW -->
+  <section class="section-card" id="shield">
+    <h2 class="section-title"><span class="badge b-red">Узел G и ГВС</span> Электрощит котельной, насосные группы и бойлер Termica 200 л</h2>
+    <p class="section-sub">Проверка силовой линии электрокотла, маркировка контуров коллектора и проверка контура загрузки бойлера косвенного нагрева.</p>
+
+    <div class="two-col-photos">
+      <div class="photo-box">
+        <img src="photo3.jpg" width="1536" height="1152" alt="Фото 3 — Гидрострелка, 3 насосные группы и электрощит G" onclick="openLb('photo3.jpg', this.alt)">
+        <div class="zoom-hint">
+          <span>🔍 Фото 3: гидрострелка и электрощит [G]</span>
+          <a href="photo3.jpg" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+        </div>
+      </div>
+      <div class="photo-box">
+        <img src="photo4.jpg" width="1536" height="1152" alt="Фото 4 — Общий план котельной и бойлер Termica 200 л" onclick="openLb('photo4.jpg', this.alt)">
+        <div class="zoom-hint">
+          <span>🔍 Фото 4: общий план и БКН Termica 200 л</span>
+          <a href="photo4.jpg" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-head"><span class="badge b-red">G</span> Ревизия электрощита и силовой линии Navien EQB-12HW</div>
+        <ul>
+          <li>Электрику идентифицировать и подписать в белом щите <code>[G]</code> автомат (и УЗО/дифавтомат) линии электрокотла <code>Navien EQB-12HW</code>.</li>
+          <li>Проверить схему подключения котла (1 фаза 230 В или 3 фазы 380 В), соответствие сечения питающего кабеля, затяжку силовых клемм (протянуть во избежание нагрева!) и наличие надёжного заземления <code>PE</code>.</li>
+          <li>Перед любыми работами внутри корпуса котла отключить питающий автомат, исключить случайное включение и проверить отсутствие напряжения на вводных клеммах двухполюсным указателем/мультиметром.</li>
+        </ul>
+      </div>
+
+      <div class="step-item">
+        <div class="step-head"><span class="badge b-green">ГВС</span> Проверка контура бойлера косвенного нагрева Termica 200 л и 3 насосных групп</div>
+        <ul>
+          <li>Нижний встроенный электро-ТЭН бойлера <code>Termica 200 л</code> физически отключён (оставляем отключённым).</li>
+          <li>Сантехнику проследить подключение змеевика БКН <code>Termica 200 л</code> (подключён ли он через отдельный насос загрузки к общему коллектору/гидрострелке или к патрубкам № 2–3 отключённого газового котла <code>Navien Deluxe One</code>) и подписать маркером все 3 насосные группы под чёрным коллектором.</li>
+          <li><b>Настройка расписания на радиотермостате (ночь / день):</b> основной прогрев дома настраивается на ночное окно <code>23:00 – 07:00</code> (например, комфортная уставка <code>+22…+23 °C</code>), а на дневное окно <code>07:00 – 23:00</code> ставится поддерживающая температура (например, <code>+17…+19 °C</code>, подбирается по фактическому остыванию самой прохладной комнаты в мороз, чтобы трубы и помещения не переохлаждались).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TWO SEPARATE CLEAN SVGS -->
+  <section class="section-card" id="diagrams">
+    <h2 class="section-title"><span class="badge b-blue">Схемы</span> Принципиальные схемы для проверки на объекте (гидравлика и электрика)</h2>
+    <p class="section-sub">На мобильном экране схемы располагаются друг под другом и масштабируются без потери резкости.</p>
+
+    <div class="diagram-grid">
+      <figure>
+        <svg viewBox="0 0 560 450" role="img" aria-labelledby="hyd-title">
+          <title id="hyd-title">Предварительная гидравлическая схема для проверки на объекте</title>
+          <rect x="0" y="0" width="560" height="450" rx="12" fill="#0b1220"/>
+          <text x="18" y="28" fill="#f8fafc" font-size="15.5" font-weight="700">Схема 1. Источники тепла и контуры (проверить трассу!)</text>
+
+          <!-- Room 1 box -->
+          <rect x="16" y="46" width="176" height="350" rx="10" fill="#131c2e" stroke="#475569" stroke-dasharray="5,4"/>
+          <text x="28" y="68" fill="#93c5fd" font-size="12.5" font-weight="700">КОМНАТА № 1 (ТОПОЧНАЯ)</text>
+
+          <!-- Safety group -->
+          <rect x="34" y="84" width="140" height="44" rx="7" fill="#3b1219" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="104" y="103" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">Группа безопасности?</text>
+          <text x="104" y="119" text-anchor="middle" fill="#fca5a5" font-size="10.5">Проверить клапан и бак!</text>
+
+          <!-- Wood boiler -->
+          <rect x="44" y="152" width="120" height="122" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="104" y="198" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">Дровяной</text>
+          <text x="104" y="216" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">ТТ-котёл</text>
+          <text x="104" y="242" text-anchor="middle" fill="#94a3b8" font-size="11">Поддувало на цепи</text>
+          <line x1="104" y1="128" x2="104" y2="152" stroke="#ef4444" stroke-width="3"/>
+
+          <!-- Pipe A + Pump B -->
+          <line x1="164" y1="176" x2="236" y2="176" stroke="#f59e0b" stroke-width="4"/>
+          <circle cx="182" cy="176" r="11" fill="#f59e0b"/>
+          <text x="182" y="180" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">A</text>
+
+          <line x1="164" y1="322" x2="236" y2="322" stroke="#38bdf8" stroke-width="4"/>
+          <circle cx="130" cy="322" r="16" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+          <text x="130" y="326" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">B</text>
+          <line x1="104" y1="274" x2="104" y2="322" stroke="#38bdf8" stroke-width="4"/>
+          <line x1="104" y1="322" x2="114" y2="322" stroke="#38bdf8" stroke-width="4"/>
+          <line x1="146" y1="322" x2="164" y2="322" stroke="#38bdf8" stroke-width="4"/>
+          <text x="104" y="356" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Сверить стрелку насоса B</text>
+
+          <!-- Room 2 box -->
+          <rect x="206" y="46" width="338" height="350" rx="10" fill="#131c2e" stroke="#475569"/>
+          <text x="218" y="68" fill="#6ee7b7" font-size="12.5" font-weight="700">КОМНАТА № 2 (КОТЕЛЬНАЯ)</text>
+
+          <!-- Electric boiler EQB -->
+          <rect x="308" y="82" width="124" height="76" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="370" y="106" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Navien EQB-12HW</text>
+          <text x="370" y="124" text-anchor="middle" fill="#6ee7b7" font-size="11">Свой насос внутри</text>
+          <text x="370" y="142" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">HL = 2 (8 кВт)</text>
+
+          <!-- Gas boiler Deluxe One -->
+          <rect x="218" y="210" width="96" height="74" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <text x="266" y="236" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Deluxe One</text>
+          <text x="266" y="253" text-anchor="middle" fill="#94a3b8" font-size="10.5">(газ отключён,</text>
+          <text x="266" y="268" text-anchor="middle" fill="#94a3b8" font-size="10.5">4 трубы снизу)</text>
+
+          <!-- Unverified zone behind chairs -->
+          <line x1="236" y1="176" x2="338" y2="176" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6,4"/>
+          <line x1="236" y1="322" x2="338" y2="322" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6,4"/>
+          <line x1="266" y1="284" x2="266" y2="322" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+
+          <!-- Potential check valve C? -->
+          <rect x="316" y="162" width="28" height="28" rx="6" fill="#291d09" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="330" y="181" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">C?</text>
+
+          <!-- EQB connections to Hydro-arrow -->
+          <line x1="388" y1="158" x2="388" y2="196" stroke="#ef4444" stroke-width="4"/>
+          <line x1="352" y1="158" x2="352" y2="300" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="338" y1="176" x2="338" y2="196" stroke="#f59e0b" stroke-width="3.5"/>
+          <line x1="338" y1="196" x2="396" y2="196" stroke="#ef4444" stroke-width="4"/>
+          <line x1="338" y1="322" x2="338" y2="300" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="338" y1="300" x2="396" y2="300" stroke="#38bdf8" stroke-width="4"/>
+
+          <!-- Black Hydro-arrow -->
+          <rect x="396" y="182" width="32" height="136" rx="6" fill="#020617" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="412" y="254" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" transform="rotate(-90 412 254)">ГИДРОСТРЕЛКА</text>
+
+          <!-- Red Expansion Tank -->
+          <rect x="454" y="84" width="76" height="54" rx="12" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8"/>
+          <text x="492" y="108" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Красн. бак</text>
+          <text x="492" y="124" text-anchor="middle" fill="#fecaca" font-size="10">расширит.</text>
+          <line x1="492" y1="138" x2="492" y2="196" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5,3"/>
+
+          <!-- Secondary circuits + 3 pumps + Termica -->
+          <rect x="444" y="192" width="88" height="72" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="488" y="216" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">3 насоса дома</text>
+          <text x="488" y="234" text-anchor="middle" fill="#93c5fd" font-size="10.5">Радиаторы /</text>
+          <text x="488" y="249" text-anchor="middle" fill="#93c5fd" font-size="10.5">контуры этажей</text>
+          <line x1="428" y1="210" x2="444" y2="210" stroke="#ef4444" stroke-width="3.5"/>
+          <line x1="428" y1="248" x2="444" y2="248" stroke="#38bdf8" stroke-width="3.5"/>
+
+          <rect x="444" y="284" width="88" height="68" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+          <text x="488" y="308" text-anchor="middle" fill="#d1fae5" font-size="11.5" font-weight="700">Termica 200 л</text>
+          <text x="488" y="324" text-anchor="middle" fill="#6ee7b7" font-size="10">ТЭН выкл.; сверить</text>
+          <text x="488" y="338" text-anchor="middle" fill="#6ee7b7" font-size="10">врезку змеевика!</text>
+          <line x1="428" y1="302" x2="444" y2="302" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+          <text x="18" y="420" fill="#fde68a" font-size="11.5">Пунктир и «C?» — участок за стульями: трассировать на месте до врезки клапана!</text>
+          <text x="18" y="437" fill="#94a3b8" font-size="11">При выключении насоса B циркуляцию дома крутят встроенный насос EQB и 3 насоса коллектора.</text>
+        </svg>
+        <figcaption>Предварительная гидравлическая схема: электрокотёл и контуры дома работают через гидрострелку независимо от насоса B.</figcaption>
+      </figure>
+
+      <figure>
+        <svg viewBox="0 0 560 450" role="img" aria-labelledby="elec-title">
+          <title id="elec-title">Схема подключения сухого контакта термостата к Navien EQB-12HW</title>
+          <rect x="0" y="0" width="560" height="450" rx="12" fill="#0b1220"/>
+          <text x="18" y="28" fill="#f8fafc" font-size="15.5" font-weight="700">Схема 2. Электрика и управление Navien EQB-12HW</text>
+
+          <!-- Room unit -->
+          <rect x="22" y="54" width="230" height="92" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="137" y="80" text-anchor="middle" fill="#f3e8ff" font-size="13.5" font-weight="700">Комнатный пульт (в доме)</text>
+          <text x="137" y="100" text-anchor="middle" fill="#d8b4fe" font-size="11.5">Батарейки / USB • Wi-Fi в телефоне</text>
+          <text x="137" y="120" text-anchor="middle" fill="#cbd5e1" font-size="11">Ночь 23:00–07:00 приоритет нагрева</text>
+          <text x="137" y="136" text-anchor="middle" fill="#cbd5e1" font-size="11">День 07:00–23:00 поддержание</text>
+
+          <!-- RF link -->
+          <line x1="137" y1="146" x2="137" y2="194" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="5,5"/>
+          <text x="148" y="175" fill="#d8b4fe" font-size="11.5" font-weight="700">Радиоканал 433 МГц</text>
+
+          <!-- Receiver box -->
+          <rect x="22" y="194" width="230" height="168" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="137" y="218" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">Приёмник у котла [D]</text>
+          <text x="137" y="236" text-anchor="middle" fill="#93c5fd" font-size="11.5">(Beok BOT-R6X-WIFI или ZONT)</text>
+
+          <!-- Power L/N separated -->
+          <rect x="36" y="250" width="202" height="44" rx="7" fill="#0f172a" stroke="#3b82f6"/>
+          <text x="137" y="269" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700">Клеммы L / N — Питание 220 В</text>
+          <text x="137" y="286" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Вилка в розетку [D2] справа под котлом</text>
+
+          <!-- Isolated dry contact K1/K2 separated -->
+          <rect x="36" y="304" width="202" height="46" rx="7" fill="#052e16" stroke="#10b981" stroke-width="1.8"/>
+          <text x="137" y="324" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800">Клеммы K1 / K2 (сухой контакт)</text>
+          <text x="137" y="341" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Изолированное реле 0 В! Проверить тестером</text>
+
+          <!-- Dry contact cable -->
+          <line x1="238" y1="327" x2="306" y2="327" stroke="#10b981" stroke-width="4"/>
+          <text x="272" y="317" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">2×0,75 мм²</text>
+          <text x="272" y="344" text-anchor="middle" fill="#a7f3d0" font-size="10.5">БЕЗ 220 В!</text>
+
+          <!-- Boiler box -->
+          <rect x="306" y="54" width="234" height="308" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="423" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Navien EQB-12HW</text>
+
+          <rect x="322" y="96" width="202" height="58" rx="7" fill="#3b1219" stroke="#ef4444"/>
+          <text x="423" y="116" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">Щит [G] → Силовое питание</text>
+          <text x="423" y="133" text-anchor="middle" fill="#fca5a5" font-size="10.5">Проверить автомат, число фаз (1ф/3ф),</text>
+          <text x="423" y="147" text-anchor="middle" fill="#fca5a5" font-size="10.5">сечение кабеля, клеммы и PE</text>
+
+          <rect x="322" y="166" width="202" height="56" rx="7" fill="#0f172a" stroke="#10b981"/>
+          <text x="423" y="186" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">[F] Меню мощности с панели</text>
+          <text x="423" y="203" text-anchor="middle" fill="#e2e8f0" font-size="11">Выкл. с панели → «Вне дома» + «+»</text>
+          <text x="423" y="217" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">2 сек → HL = 2 (8 кВт)</text>
+
+          <rect x="322" y="232" width="202" height="56" rx="7" fill="#0f172a" stroke="#a855f7"/>
+          <text x="423" y="252" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="700">[E] Активация термостата</text>
+          <text x="423" y="269" text-anchor="middle" fill="#e2e8f0" font-size="11">Выкл. с панели → «Вне дома» + «−»</text>
+          <text x="423" y="283" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">2 сек → 1 → Питание → nO</text>
+
+          <rect x="322" y="302" width="202" height="48" rx="7" fill="#052e16" stroke="#10b981"/>
+          <text x="423" y="322" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">Штатный жгут ROOM THERMOSTAT</text>
+          <text x="423" y="339" text-anchor="middle" fill="#d1fae5" font-size="10.5">DIP-1 не менять (1-6 OFF, 1-7 ON, 1-8 OFF)</text>
+
+          <text x="18" y="395" fill="#fde68a" font-size="11.5" font-weight="700">Вариант «на вырост» на 2 котла сразу (электро EQB-12HW + будущий газ Deluxe One):</text>
+          <text x="18" y="414" fill="#cbd5e1" font-size="11">Контроллер ZONT Smart New + Универсальный адаптер цифровых шин ZONT (ECO/DIN):</text>
+          <text x="18" y="431" fill="#94a3b8" font-size="11">газовый Deluxe One подключается по цифровой шине Navien, а электрокотёл EQB-12HW — на встроенное реле ZONT.</text>
+        </svg>
+        <figcaption>Сетевое питание приёмника (220 В L/N) и беспотенциальная котловая цепь (K1/K2) полностью гальванически разделены.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 5: VERIFIED MOSCOW SHOPPING LIST -->
+  <section class="section-card" id="buy">
+    <h2 class="section-title"><span class="badge b-blue">Закупка в Москве</span> Проверенный список оборудования с артикулами и ссылками</h2>
+    <p class="section-sub">Ссылки и цены проверены по наличию в Москве / МО. Обратите внимание: позиции № 1А и № 1Б — альтернативные (выбирается <b>один</b> из двух вариантов автоматики), а клапан № 3 покупается <b>только после</b> трассировки труб за стульями.</p>
+
+    <div class="table-scroll" role="region" aria-label="Список оборудования для покупки в Москве" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Узел</th>
+            <th>Что купить и точная модель / артикул</th>
+            <th>Цена в Москве</th>
+            <th>Где купить (прямые ссылки) и что проверить</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-purple">D</span><br><small>Вариант 1А<br>(бюджетный, на 1 котёл)</small></td>
+            <td>
+              <b>Беспроводной Wi-Fi радиотермостат (комплект 2 блока: пульт + приёмник 220 В с сухим контактом)</b><br>
+              Модель: <code>Beok BOT-R6X-WIFI</code> (3A dry contact, котловые клеммы <code>K1–K2</code>, приложение Smart Life / Tuya, недельное расписание по часам)
+            </td>
+            <td><span class="price-pill">~4 500 – 5 500 ₽</span></td>
+            <td>
+              • <a href="https://www.ozon.ru/product/beok-besprovodnoy-termostat-dlya-upravleniya-kotlom-bot-r6x-wifi-rabota-s-alisoy-i-smart-life-1657603009/" target="_blank" rel="noopener">Ozon (SKU 1657603009) ↗</a><br>
+              • <a href="https://www.ozon.ru/product/besprovodnoy-termostat-termoregulyator-beok-s-pitaniem-ot-batarei-dlya-gazovogo-kotla-bot-4823633562/" target="_blank" rel="noopener">Ozon (SKU 4823633562) ↗</a><br>
+              • <a href="https://www.wildberries.ru/catalog/1929746455/detail.aspx" target="_blank" rel="noopener">Wildberries (арт. 1929746455) ↗</a><br>
+              • <a href="https://market.yandex.ru/search?text=beok%20rf%20bot-r6x-wifi" target="_blank" rel="noopener">Яндекс.Маркет (поиск в Москве) ↗</a><br>
+              <small>⚠️ Не путать с версией 16А для тёплого пола (там 220 В на выходе)! Брать строго <code>BOT-R6X-WIFI</code> с радиоприёмником для котла со склада РФ.</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td><span class="badge b-green">D</span><br><small>Вариант 1Б<br>(на 2 котла сразу: газ + электро)</small></td>
+            <td>
+              <b>Универсальный контроллер ZONT на два котла («на вырост» под запуск газового Navien Deluxe One + резервный/ночной EQB-12HW)</b><br>
+              1) Контроллер <code>ZONT Smart New</code> (Wi-Fi + GSM 4G + АКБ + 1 встроенное реле сухого контакта на <code>EQB-12HW</code>)<br>
+              2) <code>Универсальный адаптер цифровых шин ZONT ECO</code> (арт. <code>ML00005653</code>) или <code>DIN</code> (арт. <code>ML00005505</code>) на газовый <code>Deluxe One</code>
+            </td>
+            <td><span class="price-pill">~15 200 ₽ комплект</span><br><small>(11 220 ₽ + 3 980 ₽)</small></td>
+            <td>
+              • <a href="https://zont.online/product/otopitelnyj-termostat-zont-smart-new/" target="_blank" rel="noopener">Офиц. магазин ZONT — Smart New (11 220 ₽) ↗</a><br>
+              • <a href="https://zont.online/product/universalnyj-adapter-cifrovyx-shin-eco/" target="_blank" rel="noopener">Офиц. магазин ZONT — Адаптер шин ECO (3 980 ₽) ↗</a><br>
+              • <a href="https://www.teremonline.ru/product/zont-ml00005505-universalnyy-adapter-tsifrovykh-shin-din-v-01/" target="_blank" rel="noopener">Терем (Москва) — Адаптер шин DIN ML00005505 ↗</a><br>
+              <small>⚠️ При заказе адаптера уточнить актуальную прошивку с поддержкой протокола <b>Navien Deluxe One</b>.</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td><span class="badge b-amber">A → B</span><br><small>По итогам ревизии ТТ-котла</small></td>
+            <td>
+              <b>Накладной контактный термостат на трубу с прижимной пружиной</b><br>
+              • <code>Stout STE-1007-200090</code> (0–90 °C, переключающий контакт <code>16(4)А</code>) — лучший по цене/наличию<br>
+              • Или <code>Watts WTC-ES</code> (арт. <code>P04075</code> / <code>10013191</code>, 30–90 °C, <code>16(4)А</code>)
+            </td>
+            <td><span class="price-pill">~1 414 ₽</span><br><small>(Watts ~4 024 ₽)</small></td>
+            <td>
+              • <a href="https://www.vseinstrumenti.ru/product/termostat-nakladnoj-mehanicheskij-s-pruzhinnym-fiksator-stout-ste-1007-200090-rg009455r1jd3b-22066772/" target="_blank" rel="noopener">ВсеИнструменты — Stout STE-1007-200090 (код 22066772) ↗</a><br>
+              • <a href="https://www.teremonline.ru/product/termostat-nakladnoy-mekhanicheskiy-stout-s-pruzhinnym-fiksatorom-0-90-s/" target="_blank" rel="noopener">Терем (Москва) — Stout накладной 0–90 °C ↗</a><br>
+              • <a href="https://lunda.ru/catalog/category/c13331/product/termostat-wtc-watts_9020.html" target="_blank" rel="noopener">Лунда (Москва) — Watts WTC-ES (~4 024 ₽) ↗</a><br>
+              <small>⚠️ Индуктивная нагрузка двигателя насоса должна быть не ниже <code>4 А</code> (маркировка <code>16(4)A</code>). Ставить только после проверки безопасности ТТ-котла!</small>
+            </td>
+          </tr>
+
+          <tr>
+            <td><span class="badge b-amber">C?</span><br><small>НЕ покупать до трассировки!</small></td>
+            <td>
+              <b>Обратный клапан отопления (только если сантехник после разбора стульев подтвердит паразитный проток и замерит трубу ППР 32 → 1" или ППР 25 → 3/4"):</b><br>
+              • Горизонтальный участок (без пружины): лепестковый <code>Itap 130</code> (<code>1"</code> или <code>3/4"</code>) либо поплавковый гравитационный <code>Valtec VT.202.N.06</code> (только <code>1"</code>)<br>
+              • Вертикальный участок: пружинный с металлическим седлом <code>Itap Europa 100</code> (<code>1"</code> или <code>3/4"</code>) + 2 разъёмные муфты ППР («американки») под реальный диаметр трубы
+            </td>
+            <td><span class="price-pill">~1 900 – 4 300 ₽</span></td>
+            <td>
+              • <a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-itap-gorizontalnyj-muftovyj-1-art-130-1498276/" target="_blank" rel="noopener">ВсеИнструменты — Лепестковый Itap 130 1" (горизонт., код 1498276) ↗</a><br>
+              • <a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-itap-gorizontalnyj-muftovyj-3-4-art-130-1497984/" target="_blank" rel="noopener">ВсеИнструменты — Лепестковый Itap 130 3/4" (горизонт., код 1497984) ↗</a><br>
+              • <a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-valtec-dlya-gravitatsionnyh-sistem-1-vt-202-n-06-1253604/" target="_blank" rel="noopener">ВсеИнструменты — Гравитационный Valtec VT.202.N.06 1" (код 1253604) ↗</a><br>
+              • <a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-itap-pruzhinnyj-muftovyj-s-metallicheskim-sedlom-1-art-100-europa-1497973/" target="_blank" rel="noopener">ВсеИнструменты — Пружинный Itap Europa 100 1" (вертик., код 1497973) ↗</a><br>
+              • <a href="https://www.vseinstrumenti.ru/product/obratnyj-klapan-itap-pruzhinnyj-muftovyj-s-metallicheskim-sedlom-3-4-art-100-europa-1497972/" target="_blank" rel="noopener">ВсеИнструменты — Пружинный Itap Europa 100 3/4" (вертик., код 1497972) ↗</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CHECKLIST FOR MASTER -->
+  <section class="section-card" id="checklist">
+    <h2 class="section-title"><span class="badge b-green">Чек-лист сдачи</span> Порядок работ для сантехника и электрика на выезде</h2>
+    <div class="ok-box">
+      <b>Короткий чек-лист приёмки работ (по пунктам):</b>
+      <ol style="margin: 8px 0 0 20px; padding: 0;">
+        <li>Освобождена зона перед дровяным котлом, проверена его группа безопасности, манометр и непрерывная связь с расширительным баком.</li>
+        <li>Убраны стулья под <code>Navien Deluxe One</code>, прослежены трубы <code>V1 / V2</code> в топочную и проверены краны под отключённым газовым котлом и контур змеевика бойлера <code>Termica 200 л</code>.</li>
+        <li>В электрощите <code>[G]</code> найден и подписан автомат <code>Navien EQB-12HW</code>, проверены фазы, сечение кабеля, затяжка силовых клемм и заземление.</li>
+        <li>С лицевой панели <code>Navien EQB-12HW</code> установлено ограничение мощности <b><code>HL = 2</code> (8 кВт)</b> без изменения заводских DIP-переключателей; ток проверен клещами.</li>
+        <li>Подключён радиоприёмник термостата (мультиметром подтверждено отсутствие 220 В на сухом контакте <code>K1–K2</code>), на панели котла активирован вход термостата (<b><code>1 → nO</code></b>).</li>
+        <li>Выполнен тест восстановления питания (выкл./вкл. автомата в щите при холодном ТТ-котле) и настроено ночное/дневное расписание на комнатном термостате.</li>
+      </ol>
+    </div>
+  </section>
+
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" onclick="onLbBgClick(event)">
+  <div class="lb-bar">
+    <span id="lb-caption" style="font-size:14px;font-weight:600;color:#e2e8f0;">Фото</span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lb-zoom-btn" onclick="toggleLbZoom()">🔍 Масштаб 2×</button>
+      <a class="lb-btn" id="lb-orig" href="#" target="_blank" rel="noopener">Оригинал ↗</a>
+      <button type="button" class="lb-btn close" onclick="closeLb()" aria-label="Закрыть">✕ Закрыть</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <img id="lb-img" src="" alt="" onclick="toggleLbZoom()">
+  </div>
+</div>
+
+<script>
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-caption');
+  const lbOrig = document.getElementById('lb-orig');
+  const lbZoomBtn = document.getElementById('lb-zoom-btn');
+
+  function openLb(src, alt) {
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbImg.classList.remove('zoomed');
+    lbZoomBtn.textContent = '🔍 Масштаб 2×';
+    lbCap.textContent = alt || 'Фото';
+    lbOrig.href = src;
+    lb.classList.add('open');
+  }
+  function toggleLbZoom() {
+    const z = lbImg.classList.toggle('zoomed');
+    lbZoomBtn.textContent = z ? '🔍 Вписать в экран' : '🔍 Масштаб 2×';
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    lbImg.src = '';
+  }
+  function onLbBgClick(e) {
+    if (e.target === lb || e.target.classList.contains('lb-stage')) {
+      closeLb();
+    }
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+  });
+</script>
+</body>
+</html>
